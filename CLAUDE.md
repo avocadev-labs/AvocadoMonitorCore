@@ -17,7 +17,8 @@ The gate only typechecks: the core has no machine, so it is linked and self-test
 - `git submodule add https://github.com/avocadev-labs/AvocadoMonitorCore Core` in the app repo.
 - The app's `build.sh` lists `Core/*.swift` explicitly (copy `Core/MonitorMain.swift` to `main.swift`),
   plus its own machine files, and copies `Core/Fonts`, `Core/Buttons` into the bundle's Resources.
-- Bump the core: commit here and land, then in the app `git -C Core pull` and commit the new pointer.
+- Bump the core: commit here and land, then in the app `git submodule update --remote Core` and commit the new pointer.
+- A fresh clone of an app repo needs `git clone --recurse-submodules` (or `git submodule update --init`).
 
 ## Conventions
 
