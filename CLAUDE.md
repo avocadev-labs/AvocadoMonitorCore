@@ -7,7 +7,7 @@ Team rules come from the global `CLAUDE.md`. Coding guidelines: @~/private-proje
 
 | Task | Command |
 |---|---|
-| Gate (typecheck core alone) | `AVOCADO_LIVE_LOADER=<path> scripts/check.sh` (exit 0 = pass; path must contain `Swift/LiveDeviceLoader.swift`, default ~/github/AvocadoLiveLoader) |
+| Gate (typecheck core alone) | `scripts/check.sh` (exit 0 = pass; no environment variables) |
 | Land a branch | `scripts/land.sh <branch>` (gate, merge into main, push, remove branch + worktree) |
 
 The gate only typechecks: the core has no machine, so it is linked and self-tested (`--self-test`) in each app repo.

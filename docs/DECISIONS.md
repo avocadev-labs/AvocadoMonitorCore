@@ -13,3 +13,9 @@ core commit per app, so a core change reaches an app only when that app moves it
 
 ## 2026-12-13: Buttons/ stays in the core
 The MKII button sprites are listed as shared in the split plan, although only Rytm draws them today.
+
+## 2026-12-13: LiveDeviceLoader.swift is vendored
+`Monitor.swift` uses `LiveDeviceMenu`, which came from an external AvocadoLiveLoader checkout
+(`AVOCADO_LIVE_LOADER`), whose `main` no longer has the file. It is now copied unchanged into the core
+root from AvocadoLiveLoader branch `live-loader`, commit eb1a7ee (2026-11-03), so the core builds on its own.
+Edit it here; re-copy from upstream only on purpose and note the new commit.
