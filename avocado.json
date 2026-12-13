@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/avocadev-labs/AvocadoSync/main/docs/avocado.schema.json",
+  "id": "avocado-monitor-core",
+  "name": "Avocado Monitor Core",
+  "type": "library",
+  "summary": "Shared Swift core (host, clock, panel look, fonts, button sprites) of the Rytm, Octatrack and DLG monitor apps.",
+  "repository": "avocadev-labs/AvocadoMonitorCore",
+  "platforms": ["macOS"],
+  "components": []
+}
