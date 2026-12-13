@@ -7,7 +7,7 @@ Team rules come from the global `CLAUDE.md`. Coding guidelines: @~/private-proje
 
 | Task | Command |
 |---|---|
-| Gate (typecheck core alone) | `AVOCADO_LIVE_LOADER=<path> scripts/check.sh` (exit 0 = pass; path must contain `Swift/LiveDeviceLoader.swift`, default ~/github/AvocadoLiveLoader) |
+| Gate (typecheck core alone) | `scripts/check.sh` (exit 0 = pass; no environment variables) |
 | Land a branch | `scripts/land.sh <branch>` (gate, merge into main, push, remove branch + worktree) |
 
 The gate only typechecks: the core has no machine, so it is linked and self-tested (`--self-test`) in each app repo.
@@ -17,7 +17,8 @@ The gate only typechecks: the core has no machine, so it is linked and self-test
 - `git submodule add https://github.com/avocadev-labs/AvocadoMonitorCore Core` in the app repo.
 - The app's `build.sh` lists `Core/*.swift` explicitly (copy `Core/MonitorMain.swift` to `main.swift`),
   plus its own machine files, and copies `Core/Fonts`, `Core/Buttons` into the bundle's Resources.
-- Bump the core: commit here and land, then in the app `git -C Core pull` and commit the new pointer.
+- Bump the core: commit here and land, then in the app `git submodule update --remote Core` and commit the new pointer.
+- A fresh clone of an app repo needs `git clone --recurse-submodules` (or `git submodule update --init`).
 
 ## Conventions
 
